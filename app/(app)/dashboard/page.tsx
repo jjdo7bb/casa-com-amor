@@ -1,6 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
-
-const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+import { brl } from '@/lib/money';
 
 export default async function Dashboard() {
   const supabase = await createClient();

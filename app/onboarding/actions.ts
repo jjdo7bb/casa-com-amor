@@ -1,6 +1,7 @@
 'use server';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { parseMoney } from '@/lib/money';
 
 export type OnboardingState = { error?: string };
 
@@ -10,7 +11,7 @@ export async function saveWedding(_: OnboardingState, form: FormData): Promise<O
   if (!user) redirect('/login');
 
   const s = (k: string) => String(form.get(k) ?? '').trim();
-  const budget = Number(s('estimated_budget').replace(',', '.'));
+  const budget = parseMoney(s('estimated_budget'));
   if (!s('partner1_name') || !s('partner2_name')) return { error: 'Informe o nome das duas pessoas.' };
   if (!s('wedding_date')) return { error: 'Informe a data do casamento.' };
   if (!Number.isFinite(budget) || budget < 0) return { error: 'Informe um orçamento válido.' };
